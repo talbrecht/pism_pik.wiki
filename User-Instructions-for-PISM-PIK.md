@@ -1,4 +1,4 @@
-Welcome to the PISM-PIK wiki!
+# Welcome to the PISM-PIK wiki!
 
 Here you find some additional features of the PISM project (_https://github.com/pism/pism_) that will be soon merged into the main development trunk.
 
@@ -6,20 +6,24 @@ In the following you find some intructions how to use those modules:
 
 **pik_pdd_scheme_07:**
 
-* For precipitation scaling with air temperature using an expontential function result.scale(exp(0.05*dT)) use the -paleo_precip modifier. The paramter can be changed using a pism_override.cdl file (see below). 
+* For precipitation scaling with air temperature using an expontential function result.scale(exp(0.05*dT)) use the `-paleo_precip` modifier. The parameter can be changed using a pism_override.cdl file (see below). 
 Do we need a precipitation_standard field to enable restart from file? Shouldn't be an issue if the forcing file is external...
 
 * PDD parameters can be changed using a pism_override.cdl file rather than adding/setting options...
 
-netcdf pism_parameter {
-variables:
-byte pism_overrides;
+  netcdf pism_parameter {
+  variables:
+  byte pism_overrides;
 
-pism_overrides:atmosphere.precip_exponential_factor_for_temperature = 0.07041666667;
+  pism_overrides:atmosphere.precip_exponential_factor_for_temperature = 0.07041666667;
 
-pism_overrides:surface.pdd.factor_snow = 0.0032967032967033;
-pism_overrides:surface.pdd.factor_ice = 0.00879120879120879;
-pism_overrides:surface.pdd.std_dev = 5.0;
-}
-//ncgen -o pism_config_override.nc pism_parameter.cdl
-//bed_config="-config_override ${INITDIR}/beddef_config.nc"
+  pism_overrides:surface.pdd.factor_snow = 0.0032967032967033;
+  pism_overrides:surface.pdd.factor_ice = 0.00879120879120879;
+  pism_overrides:surface.pdd.std_dev = 5.0;
+  }
+  //ncgen -o pism_config_override.nc pism_parameter.cdl
+  //bed_config="-config_override ${INITDIR}/beddef_config.nc"
+
+**read_kill_ocean_mask_07:**
+
+* Identify the `-ocean_kill_file` and use additional option `-ocean_kill_mask` to read the ocean_kill_mask instead of ice thickness and bed topography, to calculate ocean_kill_mask
