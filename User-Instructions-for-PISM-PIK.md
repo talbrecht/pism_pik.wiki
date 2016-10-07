@@ -1,4 +1,4 @@
-# Welcome to the PISM-PIK wiki!
+
 
 Here you find some additional features of the PISM project (_https://github.com/pism/pism_) that will be soon merged into the main development trunk.
 
