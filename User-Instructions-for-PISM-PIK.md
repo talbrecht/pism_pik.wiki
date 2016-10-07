@@ -44,3 +44,9 @@ Do we need a precipitation_standard field to enable restart from file? Shouldn't
 
 Generally be aware that all input files use double values to avoid errors due to misfitting domains!
 
+`ncap2 -O -s 'x=double(x);y=double(y)' filename.nc`
+or
+`ncks -A -v x,y initfile.nc forcefile.nc`
+
+
+
