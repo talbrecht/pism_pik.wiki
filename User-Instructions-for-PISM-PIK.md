@@ -41,3 +41,6 @@ Do we need a precipitation_standard field to enable restart from file? Shouldn't
 
 * Merged development branch, where all individual developments are included.
 
+
+Generally be aware that all input files use double values to avoid errors due to misfitting domains!
+
